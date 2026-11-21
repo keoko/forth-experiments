@@ -120,6 +120,27 @@ true lcd backlight!
 true lcd blink!
 ```
 
+### Using the I2C LCD in other experiments
+
+[`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs) has the same words as the parallel
+driver `lib/lcd.fs`: `init-lcd`, `lcd-clear`, `goto`, `lcd-print`, and
+`lcd-clear-row`. To move an experiment such as `pico2w-thermometer` to the I2C
+display, change its first line from
+
+```forth
+#include ../lib/lcd.fs
+```
+
+to
+
+```forth
+#include ../lib/lcd-i2c.fs
+```
+
+The lib uses GP4/GP5 on I2C0 and address `$27`. Edit the constants at the top
+of `lib/lcd-i2c.fs` if your wiring or backpack differs. `init-lcd` takes about
+1.1 s because the driver waits for the LCD to power up.
+
 ### Troubleshooting
 
 | What you see | Likely cause |

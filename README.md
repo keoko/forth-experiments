@@ -11,6 +11,7 @@ forth-experiments/
 │   └── cyw43-firmware/   ← git submodule (CYW43439 WiFi chip firmware blobs)
 ├── lib/
 │   ├── lcd.fs            ← shared HD44780 / LCD1602A driver (4-bit parallel)
+│   ├── lcd-i2c.fs        ← the same words for an LCD1602 with a PCF8574 I2C backpack
 │   └── button.fs         ← shared debounced button with short/long press
 ├── pico2w-led-blink/     ← blink the onboard LED on a Raspberry Pi Pico 2W
 ├── pico2w-hello-led/     ← blink an external LED on GP15
