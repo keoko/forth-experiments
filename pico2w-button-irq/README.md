@@ -21,12 +21,12 @@ polling version hid by sampling every 20 ms.
 ## Circuit
 
 Same as [pico2w-button-counter](../pico2w-button-counter/README.md#circuit):
-button between GP14 (pin 19) and GND, LCD on GP16–GP21.
+button between GP14 (pin 19) and GND, I2C LCD on GP4/GP5.
 
 ## Files
 
 - `button-irq.fs` — interrupt handler, display task, start/stop words
-- [`../lib/lcd.fs`](../lib/lcd.fs) — the shared HD44780 driver
+- [`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs) — the shared I2C LCD driver
 - [`../lib/button.fs`](../lib/button.fs) — only `button-pin` and `init-button`
   are used here; the polling words are not
 

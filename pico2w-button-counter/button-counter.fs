@@ -1,4 +1,4 @@
-#include ../lib/lcd.fs
+#include ../lib/lcd-i2c.fs
 #include ../lib/button.fs
 
 variable presses

@@ -9,7 +9,7 @@ button counter just works.
 ## Circuit
 
 Same as [pico2w-button-irq](../pico2w-button-irq/README.md#circuit): button on
-GP14, LCD on GP16–GP21.
+GP14, I2C LCD on GP4/GP5.
 
 ## Install, use, remove
 

@@ -1,12 +1,12 @@
 # Button counter — debounced push button on zeptoforth
 
-Counts presses of a push button and shows the total on the LCD1602A from
-[pico2w-hello-lcd](../pico2w-hello-lcd/). A short press adds one; holding the
+Counts presses of a push button and shows the total on the I2C LCD1602 from
+[pico2w-hello-lcd-i2c](../pico2w-hello-lcd-i2c/). A short press adds one; holding the
 button for a second or more resets the count to 0.
 
 ## Circuit
 
-Keep the LCD wired exactly as in [pico2w-hello-lcd](../pico2w-hello-lcd/README.md#circuit)
+Keep the LCD wired exactly as in [pico2w-hello-lcd-i2c](../pico2w-hello-lcd-i2c/README.md#circuit)
 and add one push button:
 
 ### Schematic
@@ -39,17 +39,20 @@ Pico 2W seen from above, USB at the top. GP14 and GND are side by side near the
 bottom of the left-hand row, right above the LED pin from pico2w-hello-led:
 
 ```
-              ┌──[USB]──┐
-   GP0   1 ●──┤         ├──● 40  VBUS  ← LCD VDD
-          …   │         │   …
-   GP13 17 ●──┤         ├──● 24  GP18  ← LCD D4
-   GND  18 ●──┤ Pico 2W ├──● 23  GND
-   GP14 19 ●──┤         ├──● 22  GP17  ← LCD E
-   GP15 20 ●──┤         ├──● 21  GP16  ← LCD RS
-              └─────────┘
-     │    │
-     │    └── button leg A
-     └─────── button leg B (diagonally opposite A)
+                       ┌──[USB]──┐
+            GP0   1 ●──┤         ├──● 40  VBUS  ← LCD VCC
+                   …   │         │   …
+ LCD SDA →  GP4   6 ●──┤         ├──● 38  GND   ← LCD GND
+ LCD SCL →  GP5   7 ●──┤         │
+                   …   │         │
+            GP13 17 ●──┤         │
+            GND  18 ●──┤ Pico 2W │
+            GP14 19 ●──┤         │
+            GP15 20 ●──┤         │
+                       └─────────┘
+              │    │
+              │    └── button leg A
+              └─────── button leg B (diagonally opposite A)
 ```
 
 ### On the breadboard
@@ -79,7 +82,7 @@ close when it's pressed.
 ## Files
 
 - `button-counter.fs` — the counter
-- [`../lib/lcd.fs`](../lib/lcd.fs) — the shared HD44780 driver
+- [`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs) — the shared I2C LCD driver
 - [`../lib/button.fs`](../lib/button.fs) — the shared debounced button: everything
   except `show-presses`, `on-press` and `counter` in the table below
 

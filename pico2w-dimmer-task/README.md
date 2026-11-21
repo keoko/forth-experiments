@@ -8,7 +8,7 @@ from the keyboard while the button keeps working.
 ## Circuit
 
 Exactly as in [pico2w-led-dimmer](../pico2w-led-dimmer/README.md#circuit): LED on
-GP15, button on GP14, LCD on GP16–GP21.
+GP15, button on GP14, I2C LCD on GP4/GP5.
 
 ## Files
 
@@ -16,7 +16,7 @@ GP15, button on GP14, LCD on GP16–GP21.
   `#include ../pico2w-led-dimmer/led-dimmer.fs`
 - [`../pico2w-led-dimmer/led-dimmer.fs`](../pico2w-led-dimmer/led-dimmer.fs) — PWM setup,
   `brightness!`, `show-brightness`, `next-brightness`
-- [`../lib/lcd.fs`](../lib/lcd.fs), [`../lib/button.fs`](../lib/button.fs) — shared drivers
+- [`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs), [`../lib/button.fs`](../lib/button.fs) — shared drivers
 
 ## Run
 

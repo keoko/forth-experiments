@@ -16,13 +16,13 @@ No new parts. Everything is wired as in the earlier experiments:
 | Part | Wiring | From |
 |------|--------|------|
 | LED | GP15 (pin 20) → 220 Ω → LED anode, cathode → GND | [pico2w-hello-led](../pico2w-hello-led/README.md#circuit) |
-| LCD1602A | GP16–GP21, 5 V, GND | [pico2w-hello-lcd](../pico2w-hello-lcd/README.md#circuit) |
+| LCD1602 (I2C) | GP4 SDA, GP5 SCL, 5 V, GND | [pico2w-hello-lcd-i2c](../pico2w-hello-lcd-i2c/README.md#circuit) |
 | Button | GP14 (pin 19) → button → GND | [pico2w-button-counter](../pico2w-button-counter/README.md#circuit) |
 
 ## Files
 
 - `led-dimmer.fs` — the dimmer
-- [`../lib/lcd.fs`](../lib/lcd.fs) — the shared HD44780 driver
+- [`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs) — the shared I2C LCD driver
 - [`../lib/button.fs`](../lib/button.fs) — the shared debounced button (short/long press)
 
 ## Run
