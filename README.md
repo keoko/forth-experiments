@@ -15,6 +15,7 @@ forth-experiments/
 ├── pico2w-led-blink/     ← blink the onboard LED on a Raspberry Pi Pico 2W
 ├── pico2w-hello-led/     ← blink an external LED on GP15
 ├── pico2w-hello-lcd/     ← display text on a 16×2 LCD1602A (4-bit parallel)
+├── pico2w-hello-lcd-i2c/ ← the same text on an LCD1602 with a PCF8574 I2C backpack
 ├── pico2w-button-counter/ ← count debounced button presses on the LCD
 ├── pico2w-led-dimmer/    ← set LED brightness with PWM from the button
 ├── pico2w-dimmer-task/   ← the dimmer as a background task; REPL stays free
