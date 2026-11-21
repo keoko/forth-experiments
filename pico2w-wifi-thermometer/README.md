@@ -20,7 +20,7 @@ temperature too.
 
 ## Circuit
 
-Only the LCD, as in [pico2w-hello-lcd](../pico2w-hello-lcd/README.md#circuit).
+Only the I2C LCD, as in [pico2w-thermometer](../pico2w-thermometer/README.md#circuit).
 WiFi uses the Pico 2W's onboard CYW43439 chip.
 
 ## One-time setup

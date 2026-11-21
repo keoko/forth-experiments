@@ -1,4 +1,4 @@
-#include ../lib/lcd.fs
+#include ../lib/lcd-i2c.fs
 
 adc import
 task import

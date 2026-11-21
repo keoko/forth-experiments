@@ -12,12 +12,15 @@ No new parts: the sensor is inside the chip.
 
 ## Circuit
 
-Only the LCD, wired as in [pico2w-hello-lcd](../pico2w-hello-lcd/README.md#circuit).
+Only the LCD1602 with its PCF8574 I2C backpack, wired as in
+[pico2w-hello-lcd-i2c](../pico2w-hello-lcd-i2c/README.md#circuit). To use the
+parallel LCD from [pico2w-hello-lcd](../pico2w-hello-lcd/README.md#circuit)
+instead, change the first line of `thermometer.fs` to `#include ../lib/lcd.fs`.
 
 ## Files
 
 - `thermometer.fs` — ADC reading, conversion to °C, display task
-- [`../lib/lcd.fs`](../lib/lcd.fs) — the shared HD44780 driver
+- [`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs) — the shared I2C LCD driver
 
 ## Run
 
