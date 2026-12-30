@@ -204,6 +204,9 @@ Two comparisons are just as short.
 smart plant pot built around an ESP32, by the maker of the soil sensor video linked in
 [pico2w-soil-moisture](../pico2w-soil-moisture/README.md#troubleshooting). The
 printable parts are on [Thingiverse](https://www.thingiverse.com/thing:4921885).
+Its pump is an XYT SP130-XH diaphragm pump, switched by a MOSFET. That type sits
+outside the water and is slower than a submersible, so small doses are easier to
+control.
 
 Things its
 [Arduino sketch](https://github.com/FlauraPlantPot/Flaura/blob/HEAD/Flaura_Blynk.ino)
@@ -223,3 +226,22 @@ does that could be useful here (none of them are implemented yet):
 Flaura's code is licensed under AGPL-3.0, so reuse the ideas rather than copying
 the code, unless this project adopts a compatible licence. The sketch is an
 unfinished version tied to the Blynk app.
+
+### Plantidote
+
+[Plantidote](https://github.com/MikeBailleul/plantidote-smart-flower-pot) is a
+redesign based on Flaura, with its own circuit board and 3D-printed parts that are easier to
+make waterproof. It works with Home Assistant (through ESPHome) or Blynk, and has full
+build instructions and a parts list. Useful for this project:
+
+- **Pump:** a 3.7 V diaphragm pump, which sits outside the water. The parts list
+  says to look for two visible diaphragms, which means it's suitable for water.
+- **Pump driver:** an IRLZ44N logic-level MOSFET with a 1N4007 diode, instead of
+  a relay. Not the similarly named IRFZ44N.
+- **Watering ring:** a loop of tube that spreads the water around the plant,
+  instead of a single outlet.
+- **Battery:** an 18650 cell with built-in protection, for the future battery
+  experiment.
+
+The repository doesn't state a licence on GitHub, so treat it as a reference and
+ask the author before copying anything.
