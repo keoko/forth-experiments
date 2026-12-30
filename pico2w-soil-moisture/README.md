@@ -18,6 +18,17 @@ turns that into a voltage on AOUT. **Wetter soil gives a lower voltage.**
 Unlike the cheap resistive forks, there's no bare metal in the soil, so the
 probe doesn't corrode.
 
+![Two capacitive soil moisture sensors side by side: V2.0.0 (HW-390) on the left, v1.2 on the right](sensors-v2.0.0-and-v1.2.jpg)
+
+The two boards tested here: V2.0.0 (HW-390) on the left, v1.2 on the right.
+Both work at 3.3 V and settle within about 1.5 seconds of being dipped in water, but
+their readings differ, so each needs its own calibration:
+
+| Board | Dry in air | In water |
+|-------|-----------|----------|
+| V2.0.0 (output pin printed `AUOT`) | 3385 | 1271 |
+| v1.2 | 2717 | 1103 |
+
 ## Circuit
 
 The I2C LCD stays wired as in
@@ -47,6 +58,7 @@ above it aren't waterproof.
 ## Files
 
 - `soil-moisture.fs`: ADC reading, calibration, display task
+- `sensors-v2.0.0-and-v1.2.jpg`: photo of the two tested boards
 - [`../lib/lcd-i2c.fs`](../lib/lcd-i2c.fs): the shared I2C LCD driver
 
 ## Run
@@ -127,7 +139,7 @@ If the wiring is right, look at the board:
 
 | Step | Word | What it does |
 |------|------|--------------|
-| Set up the pin | `init-sensor` | `adc-pin` switches GP26 from digital I/O to the ADC |
+| Set up the pin | `init-sensor` | `adc-pin` switches GP26 from digital I/O to the ADC, then the first reading, which comes out far too low, is thrown away |
 | Read | `read-raw` | `pin-adc-chan` turns GP26 into ADC channel 0; reads it 16 times and averages |
 | Convert | `raw>percent` | Straight line from `dry-raw` (0 %) to `wet-raw` (100 %) |
 | Display | `show-moisture` | Prints both values with pictured numeric output (`<# ... #>`) |

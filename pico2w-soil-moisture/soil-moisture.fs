@@ -9,23 +9,30 @@ task import
 26 constant sensor-pin       \ GP26, physical pin 31 — ADC channel 0
 16 constant samples          \ readings averaged per update, to smooth out noise
 1000 constant update-ms
+250 constant settle-ms       \ wait after the discarded first reading
 
 \ Calibration: the reading in dry air and with the probe in a glass of water.
 \ More water means a LOWER reading. Measure yours with calibrate-dry and
 \ calibrate-wet, then put the numbers here so they survive a reload.
-3000 value dry-raw
-1300 value wet-raw
+\ These are for the V2.0.0 (HW-390) board; the v1.2 board measured 2717 / 1103.
+3385 value dry-raw
+1271 value wet-raw
 
 variable raw                 \ latest averaged ADC reading, 0-4095
 variable percent             \ latest moisture, 0 (dry-raw) to 100 (wet-raw)
 variable moisture-task
 
-: init-sensor ( -- ) default-adc sensor-pin adc-pin ;
-
 \ Average several readings of the sensor
 : read-raw ( -- u )
   sensor-pin pin-adc-chan { chan }
   0  samples 0 ?do chan default-adc adc@ + loop  samples /
+;
+
+\ The first reading after switching the pin to the ADC is far too low, so
+\ throw it away and let things settle
+: init-sensor ( -- )
+  default-adc sensor-pin adc-pin
+  read-raw drop  settle-ms ms
 ;
 
 \ Straight line from dry-raw (0 %) to wet-raw (100 %), clamped to 0-100
