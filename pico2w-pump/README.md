@@ -197,3 +197,29 @@ for `ms` afterwards.
 Standard Forth has `within ( n lo hi -- flag )` for this. zeptoforth only
 defines it in its `compat` module, which you'd have to `compat import` first.
 Two comparisons are just as short.
+
+## Ideas from Flaura
+
+[Flaura](https://github.com/FlauraPlantPot/Flaura) is an open-source, 3D-printed
+smart plant pot built around an ESP32, by the maker of the soil sensor video linked in
+[pico2w-soil-moisture](../pico2w-soil-moisture/README.md#troubleshooting). The
+printable parts are on [Thingiverse](https://www.thingiverse.com/thing:4921885).
+
+Things its
+[Arduino sketch](https://github.com/FlauraPlantPot/Flaura/blob/HEAD/Flaura_Blynk.ino)
+does that could be useful here (none of them are implemented yet):
+
+| Idea | How Flaura does it | Here |
+|------|--------------------|------|
+| Water in ml, not ms | Pumps for a measured minute, then `time = 60000 × ml / flow` | A `pump-ml` word on top of `pump-for` |
+| Water only when dry | Starts the pump at or below a threshold, 25 % by default | Compare `percent` with a threshold |
+| Small doses | 20 ml by default, then sleeps 24 minutes before measuring again | Wait between doses so the water can soak in |
+| Never run dry | Skips watering if the tank is below 10 % | Needs a water level sensor |
+| Stop button | A button cancels the pump mid-run | Check a button inside `pump-for` |
+| Sensor off when idle | Powers the soil sensor from a GPIO, only while measuring | Saves power; needs a short wait before reading |
+| Overall time limit | Goes to sleep after 2 minutes if anything hangs | The watchdog mentioned above |
+| Gentle start | Ramps the pump up with PWM | Needs a MOSFET: a relay can't do PWM |
+
+Flaura's code is licensed under AGPL-3.0, so reuse the ideas rather than copying
+the code, unless this project adopts a compatible licence. The sketch is an
+unfinished version tied to the Blynk app.
