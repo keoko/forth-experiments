@@ -24,7 +24,8 @@ forth-experiments/
 ├── pico2w-standalone/    ← the IRQ counter in flash, started at every boot
 ├── pico2w-thermometer/   ← internal temperature sensor via the ADC, on the LCD
 ├── pico2w-wifi-thermometer/ ← the temperature on a web page over WiFi
-└── pico2w-soil-moisture/ ← a capacitive soil moisture sensor on the ADC
+├── pico2w-soil-moisture/ ← a capacitive soil moisture sensor on the ADC
+└── pico2w-pump/          ← a small water pump switched by a relay module
 ```
 
 Experiments pull in shared code from `lib/` with `#include ../lib/<file>.fs`.
