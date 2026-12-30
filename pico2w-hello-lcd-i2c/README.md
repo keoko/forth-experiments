@@ -65,7 +65,7 @@ SDA/SCL pair on the same I2C block. Change `sda-pin`, `scl-pin`, and `lcd-i2c`
 
 ## Dependencies
 
-- zeptoforth 1.17.2 (submodule at `../deps/zeptoforth/`), flashed as described in
+- zeptoforth 1.17.2.2 (submodule at `../deps/zeptoforth/`), flashed as described in
   the [root README](../README.md#flash-zeptoforth)
 - The PCF8574 driver from zeptoforth's `extra/` directory. `make load` uploads
   it with the experiment, so there's nothing to install separately.

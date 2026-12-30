@@ -62,12 +62,12 @@ sudo usermod -aG uucp $USER
 
 The firmware images are not in the git repository; they ship with each
 [zeptoforth release](https://github.com/tabemann/zeptoforth/releases). Download
-the 1.17.2 release archive, extract it, then hold BOOTSEL while plugging in the
+the 1.17.2.2 release archive, extract it, then hold BOOTSEL while plugging in the
 Pico 2W and copy the UF2 from the extracted archive:
 
 ```bash
 udisksctl mount -b /dev/disk/by-label/RP2350   # skip if your desktop already mounted it
-cp zeptoforth-1.17.2/bin/1.17.2/rp2350/zeptoforth_full_usb-1.17.2.uf2 \
+cp zeptoforth-1.17.2.2/bin/1.17.2.2/rp2350/zeptoforth_full_usb-1.17.2.2.uf2 \
    /run/media/$USER/RP2350/
 ```
 
