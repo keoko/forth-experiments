@@ -135,6 +135,10 @@ If the wiring is right, look at the board:
 | The 8-pin timer chip says NE555, not TLC555 or 7555 | It barely runs at 3.3 V, so the output hardly moves |
 | Empty pads where the 1 MΩ resistor (`105`, often R4) next to AOUT should be | The output capacitor never drains, so the reading sticks or drifts slowly |
 
+For more on faulty boards and how to fix them, see the video
+[Capacitive Soil Moisture Sensors don't work correctly + Fix for v2.0 v1.2](https://www.youtube.com/watch?v=IGP38bz-K48)
+by Flaura - Smart Plant Pot.
+
 ## How it works
 
 | Step | Word | What it does |
