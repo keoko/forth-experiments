@@ -1,8 +1,9 @@
-\ A small MQTT client that publishes over WiFi.  Include lib/wifi.fs first, and
+\ A small MQTT client for WiFi.  Include lib/wifi.fs first, and
 \ join the network before calling mqtt::connect
 \
 \ broker-ip 1883 s" client-id" s" user" s" password" mqtt::connect if
 \   s" some/topic" s" hello" true mqtt::publish
+\   s" other/topic" mqtt::fetch type
 \   mqtt::disconnect
 \ then
 
@@ -96,6 +97,30 @@ begin-module mqtt
   ;
 
   : publish ( D: topic D: payload retain? -- ) publish-packet send ;
+
+  : connected? ( -- flag ) tcp-state TCP_ESTABLISHED = ;
+
+  10000 constant fetch-time        \ 1 s, in ticks of 100 us
+  64 constant inbox-size           \ longer messages are ignored
+  inbox-size buffer: inbox
+  variable inbox-len
+
+  \ Append what just arrived, as far as it fits
+  : receive ( -- )
+    endpoint @ endpoint-rx-data@  inbox-size inbox-len @ - min { addr size }
+    addr inbox inbox-len @ + size move  size inbox-len +!
+  ;
+
+  \ Get the message the broker has kept (retained) for a topic, or an empty
+  \ string.  Collects everything for a second, as it can arrive in pieces.
+  \ The result is only valid until the next fetch
+  : fetch ( D: topic -- c-addr u )
+    0 inbox-len !
+    subscribe-packet send
+    systick-counter fetch-time + { deadline }
+    begin deadline next-event not while receive event-done repeat
+    inbox inbox-len @ find-message
+  ;
 
   : disconnect ( -- ) disconnect-packet send close ;
 

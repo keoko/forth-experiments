@@ -53,4 +53,25 @@ variable packet-len
   end-packet
 ;
 
+\ Ask for the messages on a topic (packet number 1, QoS 0)
+: subscribe-packet ( D: topic -- c-addr u )
+  $82 start-packet  0 byte, 1 byte,  string,  0 byte,  end-packet
+;
+
+\ Find the first message in the bytes received: skip other packets, such as the
+\ broker's answer to subscribe-packet.  Returns 0 0 if there isn't one
+: find-message ( c-addr u -- c-addr' u' )
+  0 0 { addr size len topic-len }
+  begin size 2 >= while
+    addr 1+ c@ 2 + to len
+    len size > if 0 0 exit then
+    addr c@ $F0 and $30 = if
+      addr 2 + c@ 8 lshift  addr 3 + c@ or  to topic-len
+      addr 4 + topic-len +  len 4 - topic-len - 0 max  exit
+    then
+    addr len + to addr  size len - to size
+  repeat
+  0 0
+;
+
 : disconnect-packet ( -- c-addr u ) $E0 start-packet end-packet ;

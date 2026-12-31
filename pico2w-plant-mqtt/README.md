@@ -1,4 +1,4 @@
-# Plant MQTT — soil moisture sent to a broker
+# Plant MQTT — soil moisture and pump over MQTT
 
 The Pico joins your WiFi and publishes the soil moisture to an MQTT broker once
 a minute:
@@ -26,7 +26,9 @@ broker and never to the Pico.
 ## Circuit
 
 The soil sensor and the I2C LCD, as in
-[pico2w-soil-moisture](../pico2w-soil-moisture/README.md#circuit).
+[pico2w-soil-moisture](../pico2w-soil-moisture/README.md#circuit), and the relay
+and pump, as in [pico2w-pump](../pico2w-pump/README.md#circuit). Without the
+relay everything else still works.
 
 ## One-time setup
 
@@ -98,6 +100,28 @@ sent: 3 failed: 0 last login: accepted
 If the broker goes away, that reading counts as failed and the next one is
 tried a minute later. Nothing needs restarting.
 
+## Water the plant
+
+Send the pump time in milliseconds to `plant/water`, **retained** (`-r`):
+
+```bash
+mosquitto_pub -h localhost -u plant -P my-password -t plant/water -r -m 2000
+```
+
+The Pico looks for a command each time it publishes, so this can take up to a
+minute. It deletes the command and then runs the pump. `mosquitto_sub` shows the
+deletion as an empty `plant/water`.
+
+- **Without `-r` the command is almost always lost**: the Pico is only connected
+  for about a second each minute, and the broker only keeps retained messages.
+- Anything over 10 seconds is refused (`max-pump-ms` in `pump.fs`).
+- To cancel a command that hasn't run yet, send an empty one: `-r -n` instead of
+  `-r -m 2000`.
+- There is no watchdog: if the program crashes while the pump is on, it stays
+  on. Don't leave it unattended.
+
+Try it with the pump unplugged first: the relay should click twice.
+
 ## Home Assistant
 
 With its MQTT integration connected to the same broker, add to
@@ -121,7 +145,7 @@ reading.
 - `plant-mqtt.fs`: the publishing task, `start-plant-mqtt`, `.mqtt`
 - `mqtt-secrets.example.fs`: template for `mqtt-secrets.fs`
 - `mosquitto.conf`: broker settings for trying this out
-- [`../lib/mqtt.fs`](../lib/mqtt.fs): `mqtt::connect`, `mqtt::publish`, `mqtt::disconnect`
+- [`../lib/mqtt.fs`](../lib/mqtt.fs): `mqtt::connect`, `mqtt::publish`, `mqtt::fetch`, `mqtt::disconnect`
 - [`../lib/mqtt-packet.fs`](../lib/mqtt-packet.fs): builds the packets
 - [`../lib/wifi.fs`](../lib/wifi.fs): joining WiFi
 
@@ -138,6 +162,8 @@ Pico                          broker
  │◄── CONNACK (0 = accepted) ────│
  │── PUBLISH plant/moisture 42 ─►│
  │── PUBLISH plant/adc 2497 ────►│
+ │── SUBSCRIBE plant/water ─────►│
+ │◄── a waiting command, if any ─│
  │── DISCONNECT ────────────────►│
 ```
 
@@ -174,6 +200,6 @@ zeptoforth includes one (`extra/rp_common/net/net_mqtt.fs`). It didn't fit here:
 - It takes a semaphore to publish and doesn't give it back when it can't
   connect, so the next publish waits forever.
 - Each publish leaves a value on the stack, which adds up in a loop.
-- It can't send retained messages.
+- It can't send retained messages, or receive any.
 - It needs a zeptoIP endpoint handler, and `lib/wifi.fs` starts the network
   without one, for the HTTP server.

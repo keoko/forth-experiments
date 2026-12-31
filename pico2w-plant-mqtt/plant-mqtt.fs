@@ -1,9 +1,10 @@
-\ Publish the soil moisture to an MQTT broker over WiFi
+\ Publish the soil moisture to an MQTT broker over WiFi, and run the pump on command
 \ Needs the CYW43 driver and zeptoIP in flash: run `make cyw43-fw` and `make net` once
 \ Needs ../pico2w-wifi-thermometer/wifi-secrets.fs, and mqtt-secrets.fs next to
 \ this file: copy mqtt-secrets.example.fs and edit it
 
 #include ../pico2w-soil-moisture/soil-moisture.fs
+#include ../pico2w-pump/pump.fs
 #include ../lib/wifi.fs
 #include ../lib/mqtt.fs
 #include ../pico2w-wifi-thermometer/wifi-secrets.fs
@@ -15,8 +16,20 @@
 variable sent                \ readings published since loading
 variable failed              \ attempts that didn't reach the broker
 0 sent !  0 failed !
+variable water-ms            \ pump time asked for, 0 = none
+0 water-ms !
 
 : number>string ( u -- c-addr u ) 0 <# #s #> ;
+
+\ Pick up a watering command: a retained message with the pump time in ms.
+\ Delete it from the broker first, and only water if that worked, so one
+\ command can't water the plant again every minute
+: fetch-command ( -- )
+  s" plant/water" mqtt::fetch { D: command }
+  command nip 0= if exit then
+  s" plant/water" 0 0 true mqtt::publish
+  command parse-integer mqtt::connected? and if water-ms ! else drop then
+;
 
 \ Both values are retained: a new subscriber gets the latest one right away
 : publish-reading ( -- ok? )
@@ -24,6 +37,7 @@ variable failed              \ attempts that didn't reach the broker
   dup if
     s" plant/moisture" percent @ number>string true mqtt::publish
     s" plant/adc" raw @ number>string true mqtt::publish
+    fetch-command
     mqtt::disconnect
   then
 ;
@@ -35,7 +49,10 @@ variable failed              \ attempts that didn't reach the broker
   if sent else failed then 1 swap +!
 ;
 
-: publish-loop ( -- ) begin publish-once publish-ms ms again ;
+\ pump-for refuses anything over max-pump-ms (10 s)
+: water ( -- ) water-ms @  0 water-ms !  ?dup if pump-for then ;
+
+: publish-loop ( -- ) begin publish-once water publish-ms ms again ;
 
 \ Type this at the REPL to see how it's going
 : .mqtt ( -- )
