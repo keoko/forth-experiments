@@ -105,8 +105,9 @@ to the hardware UART on GP0/GP1, so with only USB connected, setting
 
 - `wifi-thermometer.fs` — the page handler and `start-wifi-thermometer`
 - `wifi-secrets.example.fs` — template for `wifi-secrets.fs`
+- [`../lib/wifi.fs`](../lib/wifi.fs) — `wifi-join::init-wifi-pm`, `wifi-power-mode`, `debug-dhcp`
 - [`../pico2w-thermometer/thermometer.fs`](../pico2w-thermometer/thermometer.fs) — ADC, conversion, LCD task
-- From zeptoforth, included directly:
+- From zeptoforth, included by `lib/wifi.fs`:
   - `extra/rp_common/net_tools/pico_w_ipv4_base_no_handler.fs` — `init-wifi`: join, get an address by DHCP, mDNS
   - `extra/rp_common/net_tools/http_server.fs` — a small HTTP server
 

@@ -1,2 +1,5 @@
 # WiFi credentials, see pico2w-wifi-thermometer/wifi-secrets.example.fs
 wifi-secrets.fs
+# MQTT broker address and login, see pico2w-plant-mqtt/mqtt-secrets.example.fs
+mqtt-secrets.fs
+pico2w-plant-mqtt/passwords

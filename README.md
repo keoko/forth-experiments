@@ -12,7 +12,10 @@ forth-experiments/
 ├── lib/
 │   ├── lcd.fs            ← shared HD44780 / LCD1602A driver (4-bit parallel)
 │   ├── lcd-i2c.fs        ← the same words for an LCD1602 with a PCF8574 I2C backpack
-│   └── button.fs         ← shared debounced button with short/long press
+│   ├── button.fs         ← shared debounced button with short/long press
+│   ├── wifi.fs           ← join WiFi and serve web pages
+│   ├── mqtt.fs           ← a small MQTT client that publishes
+│   └── mqtt-packet.fs    ← builds the packets for mqtt.fs
 ├── pico2w-led-blink/     ← blink the onboard LED on a Raspberry Pi Pico 2W
 ├── pico2w-hello-led/     ← blink an external LED on GP15
 ├── pico2w-hello-lcd/     ← display text on a 16×2 LCD1602A (4-bit parallel)
@@ -25,7 +28,9 @@ forth-experiments/
 ├── pico2w-thermometer/   ← internal temperature sensor via the ADC, on the LCD
 ├── pico2w-wifi-thermometer/ ← the temperature on a web page over WiFi
 ├── pico2w-soil-moisture/ ← a capacitive soil moisture sensor on the ADC
-└── pico2w-pump/          ← a small water pump switched by a relay module
+├── pico2w-pump/          ← a small water pump switched by a relay module
+├── pico2w-plant-page/    ← the soil moisture on a web page over WiFi
+└── pico2w-plant-mqtt/    ← the soil moisture published to an MQTT broker
 ```
 
 Experiments pull in shared code from `lib/` with `#include ../lib/<file>.fs`.
@@ -86,7 +91,7 @@ The root `Makefile` provides these targets for working with a connected Pico ove
 | `make tty` | Print the auto-detected `/dev/ttyACM*` path of the connected Pico |
 | `make load` | Load a Forth source file onto the Pico (defaults to `pico2w-hello-lcd/hello-lcd.fs`) |
 | `make cyw43-fw` | Upload the CYW43439 firmware blobs to flash (one-time; redo after reflashing zeptoforth) |
-| `make net` | Compile the CYW43 driver and zeptoIP into flash (needed by `pico2w-wifi-thermometer`) |
+| `make net` | Compile the CYW43 driver and zeptoIP into flash (needed by `pico2w-wifi-thermometer`, `pico2w-plant-page` and `pico2w-plant-mqtt`) |
 | `make unnet` | Remove what `make net` installed |
 | `make cyw43` | Load the CYW43 WiFi-chip driver into RAM (needed by `pico2w-led-blink`, unless `make net` is installed) |
 | `make repl` | Open the zeptoforth REPL over serial |
@@ -165,6 +170,10 @@ one-liners such as `25 brightness!`.
 | [pico2w-standalone](pico2w-standalone/) | Raspberry Pi Pico 2W | Compile the IRQ counter into flash and start it at boot, no PC needed |
 | [pico2w-thermometer](pico2w-thermometer/) | Raspberry Pi Pico 2W | Read the RP2350's internal temperature sensor with the ADC and fixed-point maths |
 | [pico2w-wifi-thermometer](pico2w-wifi-thermometer/) | Raspberry Pi Pico 2W | Serve the temperature on a web page over WiFi with zeptoIP |
+| [pico2w-soil-moisture](pico2w-soil-moisture/) | Raspberry Pi Pico 2W | Read a capacitive soil moisture sensor with the ADC and show it on the LCD |
+| [pico2w-pump](pico2w-pump/) | Raspberry Pi Pico 2W | Switch a small water pump with a relay module |
+| [pico2w-plant-page](pico2w-plant-page/) | Raspberry Pi Pico 2W | Serve the soil moisture on a web page over WiFi |
+| [pico2w-plant-mqtt](pico2w-plant-mqtt/) | Raspberry Pi Pico 2W | Publish the soil moisture to an MQTT broker over WiFi |
 
 ## Hardware
 
