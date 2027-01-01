@@ -9,6 +9,7 @@ forth-experiments/
 ├── deps/
 │   ├── zeptoforth/       ← git submodule (Forth implementation for RP2040/RP2350)
 │   └── cyw43-firmware/   ← git submodule (CYW43439 WiFi chip firmware blobs)
+├── docs/                 ← notes on future projects, components to buy
 ├── lib/
 │   ├── lcd.fs            ← shared HD44780 / LCD1602A driver (4-bit parallel)
 │   ├── lcd-i2c.fs        ← the same words for an LCD1602 with a PCF8574 I2C backpack
@@ -174,6 +175,11 @@ one-liners such as `25 brightness!`.
 | [pico2w-pump](pico2w-pump/) | Raspberry Pi Pico 2W | Switch a small water pump with a relay module |
 | [pico2w-plant-page](pico2w-plant-page/) | Raspberry Pi Pico 2W | Serve the soil moisture on a web page over WiFi |
 | [pico2w-plant-mqtt](pico2w-plant-mqtt/) | Raspberry Pi Pico 2W | Publish the soil moisture to an MQTT broker over WiFi |
+
+## Future projects
+
+- [Outdoor plant waterer](docs/outdoor-plant-waterer.md): the plant project on a battery and a solar panel
+- [Components to buy](docs/components-to-buy.md): parts that future experiments may need
 
 ## Hardware
 
