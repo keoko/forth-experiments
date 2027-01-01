@@ -121,9 +121,10 @@ Take it apart in reverse. Stay nearby the first time it charges.
 ## Order of work
 
 1. **WiFi at the plant.** Do this before buying the power parts. The Pico needs
-   2.4 GHz WiFi that is always on. It has only worked on a phone hotspot: on the
-   home mesh it never gets an address. Try a fixed address first, then a
-   separate 2.4 GHz access point.
+   2.4 GHz WiFi that is always on. On the home mesh it works with a fixed
+   address (`fixed-ip` in `lib/wifi.fs`), tested next to the laptop. A phone
+   measured -58 dBm at the plant, which should be enough. Still to do: try the
+   Pico itself there.
 2. **A broker that is always on**, instead of the laptop, at an address that
    doesn't change.
 3. **Code:** start from flash, do one round, say "done". Joining WiFi now retries

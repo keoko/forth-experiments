@@ -12,11 +12,13 @@ ADC reading: 898
 The page refreshes itself every 5 seconds. The LCD keeps showing the
 temperature too.
 
-> **Known limitation:** tested working on a phone hotspot. On a TP-Link mesh
+> **If the Pico never gets an address:** on a TP-Link mesh
 > network (two nodes, same SSID on 2.4 and 5 GHz) the Pico joins but never
 > receives a DHCP offer, with power saving on or off (`wifi-power-mode`). The
 > DHCP log shows `Sending DHCPDISCOVER` / `Timeout, retrying DHCPDISCOVER`
-> forever. If that happens to you, use a hotspot or a simpler access point.
+> forever. A fixed address works there: uncomment the `fixed-ip` and
+> `fixed-gateway` lines from `wifi-secrets.example.fs` in your `wifi-secrets.fs`.
+> A phone hotspot works with DHCP.
 
 ## Circuit
 

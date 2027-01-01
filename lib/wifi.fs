@@ -8,6 +8,14 @@
 \ the router's DHCP offer on some networks; PM_PERFORMANCE is a middle ground
 cyw43-consts::PM_NONE value wifi-power-mode
 
+\ For networks where the Pico never gets an address by DHCP: an address to use
+\ instead, or 0 for DHCP.  Pick one the router doesn't give to anything else.
+\ The netmask is always 255.255.255.0.  Set it before joining:
+\   192 168 1 250 net-misc::make-ipv4-addr to fixed-ip
+\   192 168 1 1 net-misc::make-ipv4-addr to fixed-gateway
+0 value fixed-ip
+0 value fixed-gateway        \ the router, also used as DNS server
+
 \ pico-w-net::init-wifi from zeptoforth's pico_w_ipv4_base_no_handler.fs, with
 \ the power-management mode as a parameter.  Same imports as the original, kept
 \ inside a module so they don't clash with the experiment's words.
@@ -41,6 +49,13 @@ begin-module wifi-join
     again
   ;
 
+  : use-fixed-ip ( -- )
+    fixed-ip my-interface @ intf-ipv4-addr!
+    255 255 255 0 make-ipv4-addr my-interface @ intf-ipv4-netmask!
+    fixed-gateway my-interface @ gateway-ipv4-addr!
+    fixed-gateway my-interface @ dns-server-ipv4-addr!
+  ;
+
   : init-wifi-pm { D: ssid D: pass D: hostname pm -- }
     ssid validate-ssid
     pass validate-pass
@@ -60,9 +75,12 @@ begin-module wifi-join
     task::run
     EVENT_DISASSOC my-cyw43-control @ cyw43-control::enable-cyw43-event
     EVENT_DISASSOC_IND my-cyw43-control @ cyw43-control::enable-cyw43-event
+    fixed-ip if use-fixed-ip then
     my-cyw43-net run-net-process
-    cr ." Discovering IPv4 address..."
-    my-interface @ discover-ipv4-addr
+    fixed-ip 0= if
+      cr ." Discovering IPv4 address..."
+      my-interface @ discover-ipv4-addr
+    then
     my-interface @ intf-ipv4-addr@ cr ." IPv4 address: " ipv4.
     my-interface @ intf-ipv4-netmask@ cr ." IPv4 netmask: " ipv4.
     my-interface @ gateway-ipv4-addr@ cr ." Gateway IPv4 address: " ipv4.

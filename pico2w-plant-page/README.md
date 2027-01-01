@@ -14,8 +14,8 @@ ADC reading: 2497
 
 The page refreshes itself every 5 seconds. The LCD shows the moisture too.
 
-> **Same limitation as the WiFi thermometer:** on some mesh networks the Pico
-> joins but never gets an IP address. A phone hotspot works. See the
+> **If the Pico never gets an address,** as on some mesh networks, give it a
+> fixed one. See the
 > [WiFi thermometer README](../pico2w-wifi-thermometer/README.md).
 
 ## Circuit

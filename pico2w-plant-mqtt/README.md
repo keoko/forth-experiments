@@ -13,12 +13,11 @@ page. Here the Pico sends its readings to a broker, and any number of programs
 can subscribe to them: a terminal, a logger, Home Assistant. They talk to the
 broker and never to the Pico.
 
-> **Same limitation as the WiFi thermometer:** on some mesh networks the Pico
-> joins but never gets an IP address. A phone hotspot works, with the broker's
-> computer on it too. See the
+> **If the Pico never gets an address,** as on some mesh networks, give it a
+> fixed one. See the
 > [WiFi thermometer README](../pico2w-wifi-thermometer/README.md).
 >
-> **The hotspot must be on 2.4 GHz.** A phone that is itself connected to a
+> **A phone hotspot works too, but must be on 2.4 GHz.** A phone that is itself connected to a
 > 5 GHz WiFi may put its hotspot on that same channel, where the Pico can't see
 > it. Turning the phone's WiFi off fixed that here. The computer's address can
 > change each time the hotspot restarts, so check `broker-ip` again.
